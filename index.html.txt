@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Момент — социальная сеть реального момента. Только настоящее. Здесь и сейчас.</title>
+<meta name="description" content="«Момент» — мобильная соцсеть, где нельзя загрузить старое или обработанное фото. Живая карта города, подтверждённые кадры, честные рейтинги.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0110; --bg2:#14041f; --plum:#260034;
+  --coral:#ff7a59; --amber:#ffbf00; --mag:#ff63f8; --mint:#3ddc97;
+  --txt:#f6eafc; --mut:#bb9cd1; --mut2:#8a6da3;
+  --glass:rgba(255,255,255,.045); --gbrd:rgba(255,255,255,.09);
+  --grad:linear-gradient(120deg,#ff7a59 0%,#ff63f8 100%);
+  --grad2:linear-gradient(120deg,#ffbf00 0%,#ff7a59 100%);
+  --r:24px;
+}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:86px}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.mont{font-family:'Montserrat','Inter',sans-serif}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:rgba(255,99,248,.35)}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#0a0110}::-webkit-scrollbar-thumb{background:#3a1d52;border-radius:9px}
+
+/* ============ BACKGROUND FX ============ */
+.bgfx{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
+.orb1{width:640px;height:640px;background:radial-gradient(circle,#4a1268,transparent 65%);top:-180px;left:-160px;animation:drift1 22s ease-in-out infinite alternate}
+.orb2{width:560px;height:560px;background:radial-gradient(circle,rgba(255,122,89,.22),transparent 65%);top:30%;right:-200px;animation:drift2 26s ease-in-out infinite alternate}
+.orb3{width:520px;height:520px;background:radial-gradient(circle,rgba(255,99,248,.16),transparent 65%);bottom:-160px;left:25%;animation:drift1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(-80px,-40px) scale(1.08)}}
+.bggrid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000;box-shadow:0 0 14px rgba(255,99,248,.7)}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+section{padding:110px 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--gbrd);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);backdrop-filter:blur(8px)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--grad);display:inline-block;box-shadow:0 0 10px var(--mag)}
+.h2{font-size:clamp(30px,4.6vw,52px);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:22px 0 18px}
+.h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:680px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;transition:.35s}
+nav .nin{max-width:1220px;margin:14px auto 0;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;border-radius:20px;background:rgba(13,3,20,.55);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(min-width:1280px){nav .nin{margin-left:auto;margin-right:auto}}
+nav .nin{margin-left:max(16px,calc((100% - 1220px)/2));margin-right:max(16px,calc((100% - 1220px)/2))}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Montserrat';font-weight:800;font-size:21px;letter-spacing:-.01em}
+.bmark{width:36px;height:36px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 4px 18px rgba(255,99,248,.45);position:relative}
+.bmark::after{content:'';width:13px;height:13px;border-radius:50%;border:2.5px solid #fff}
+.bmark::before{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;top:8px;right:8px}
+.nlinks{display:flex;gap:30px;font-size:14.5px;font-weight:500;color:var(--mut)}
+.nlinks a{transition:.25s}.nlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:14px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:.3s;font-family:'Inter'}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 8px 28px rgba(255,99,248,.35)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,99,248,.5)}
+.btn-g{background:var(--glass);border:1px solid var(--gbrd);color:var(--txt);backdrop-filter:blur(8px)}
+.btn-g:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.btn-sm{padding:10px 20px;font-size:14px;border-radius:12px}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.h1{font-size:clamp(38px,5.4vw,68px);font-weight:900;line-height:1.06;letter-spacing:-.03em;margin:26px 0 22px}
+.h1 .gx{background:linear-gradient(110deg,#ffbf00,#ff7a59 45%,#ff63f8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-bottom:36px}
+.hctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:42px}
+.hstats{display:flex;gap:34px;flex-wrap:wrap}
+.hstat b{display:block;font-family:'Montserrat';font-size:26px;font-weight:800}
+.hstat b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstat small{color:var(--mut2);font-size:13px;font-weight:500}
+
+/* hero phone stage */
+.stage{perspective:1600px;display:flex;justify-content:center;position:relative}
+.stage .pmain{position:relative;z-index:3;animation:float1 7s ease-in-out infinite}
+.stage .pside{position:absolute;z-index:2;opacity:.92}
+.stage .ps1{left:-12%;top:9%;transform:rotateY(24deg) rotateZ(-7deg) scale(.82);animation:float2 8s ease-in-out infinite}
+.stage .ps2{right:-12%;top:14%;transform:rotateY(-24deg) rotateZ(7deg) scale(.82);animation:float2 9s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-18px) rotateX(2deg)}}
+@keyframes float2{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.glowring{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,99,248,.18),transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;filter:blur(20px);animation:pulseg 5s ease-in-out infinite}
+@keyframes pulseg{0%,100%{opacity:.7;scale:1}50%{opacity:1;scale:1.07}}
+
+/* ============ PHONE MOCKUP ============ */
+.pouter{width:calc(414px*var(--s,.72));height:calc(872px*var(--s,.72));flex:none}
+.phone{width:414px;height:872px;transform:scale(var(--s,.72));transform-origin:top left;border-radius:62px;padding:12px;background:linear-gradient(150deg,#33204a,#150a22 40%,#0d0517);box-shadow:0 0 0 1.5px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.65),0 8px 30px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.18);position:relative}
+.phone::after{content:'';position:absolute;top:25px;left:50%;transform:translateX(-50%);width:112px;height:32px;border-radius:18px;background:#050208;z-index:60;box-shadow:inset 0 0 4px rgba(255,255,255,.08)}
+.screen{width:390px;height:848px;border-radius:50px;overflow:hidden;background:#130619;position:relative;display:flex;flex-direction:column;font-size:14px}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+
+/* ============ IN-SCREEN SHARED ============ */
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:20px 32px 6px;font-size:15px;font-weight:600;position:relative;z-index:55}
+.sbar .sic{display:flex;gap:6px;align-items:center}
+.sbar svg{display:block}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 12px;position:relative;z-index:5}
+.slogo{font-family:'Montserrat';font-weight:800;font-size:19px;display:flex;align-items:center;gap:7px}
+.slogo i{width:9px;height:9px;border-radius:50%;background:var(--grad);display:inline-block;box-shadow:0 0 8px var(--mag)}
+.stitle{font-family:'Montserrat';font-weight:800;font-size:21px}
+.seg{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.seg b{padding:7px 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.seg b.on{background:var(--grad);color:#fff;box-shadow:0 3px 12px rgba(255,99,248,.4)}
+.geo{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:5px;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.09)}
+.vb{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(61,220,151,.13);color:#5ce8ab;border:1px solid rgba(61,220,151,.35);font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.vb::before{content:'';width:6px;height:6px;border-radius:50%;background:#3ddc97;box-shadow:0 0 7px #3ddc97;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.08)}
+.pill.heart{color:#ff8fa0;background:rgba(255,90,120,.12);border-color:rgba(255,90,120,.25)}
+.pill.star{color:#ffd23e;background:rgba(255,191,0,.12);border-color:rgba(255,191,0,.3)}
+.bnav{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-around;padding:12px 14px 30px;background:rgba(13,3,20,.86);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06);z-index:40}
+.bni{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;font-weight:600;color:var(--mut2);width:58px}
+.bni.on{color:#fff}
+.bni svg{opacity:.85}
+.bni.on svg{filter:drop-shadow(0 0 6px rgba(255,99,248,.8))}
+.bcam{width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin-top:-26px;box-shadow:0 6px 22px rgba(255,99,248,.5),0 0 0 5px rgba(19,6,25,.9)}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:17px;background:var(--grad);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 6px 22px rgba(255,99,248,.38)}
+.sbtn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.gcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;backdrop-filter:blur(10px)}
+
+/* fake photos */
+.photo{position:relative;overflow:hidden;background-size:cover}
+.photo::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 20%,rgba(255,255,255,.14),transparent 50%)}
+.px1{background:linear-gradient(155deg,#33135e 0%,#83245f 38%,#e25a36 72%,#ffc24b 100%)}
+.px2{background:linear-gradient(165deg,#0c1840 0%,#27124e 55%,#a23a8f 100%)}
+.px3{background:linear-gradient(150deg,#0e3a3a 0%,#175e54 45%,#ffb35c 110%)}
+.px4{background:linear-gradient(160deg,#1b0f3e 0%,#473a8f 50%,#ff8e72 105%)}
+.px5{background:linear-gradient(150deg,#3c1230 0%,#7e1f4e 50%,#ff63f8 120%)}
+.px6{background:linear-gradient(160deg,#122c4e 0%,#2a5f8a 55%,#ffd98a 115%)}
+.px7{background:linear-gradient(150deg,#2c0f45 0%,#5e2a83 50%,#48b0ff 120%)}
+.px8{background:linear-gradient(160deg,#401c10 0%,#8a4a1e 50%,#ffe08a 110%)}
+.skyline{position:absolute;bottom:0;left:0;right:0;height:42%;opacity:.85}
+.sun{position:absolute;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#ffc24b 55%,transparent 72%);filter:blur(2px)}
+
+/* ============ SCREEN 01 ONBOARDING ============ */
+.s01{background:radial-gradient(140% 90% at 50% -10%,#3d0f58 0%,#1d0529 52%,#0e0215 100%);align-items:center;text-align:center}
+.s01 .mark{width:108px;height:108px;border-radius:34px;background:var(--grad);display:grid;place-items:center;margin:108px auto 0;box-shadow:0 18px 50px rgba(255,99,248,.45),inset 0 2px 3px rgba(255,255,255,.4);position:relative;animation:markfloat 5s ease-in-out infinite}
+@keyframes markfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.s01 .mark::after{content:'';width:40px;height:40px;border-radius:50%;border:6px solid #fff}
+.s01 .mark::before{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;top:24px;right:24px;box-shadow:0 0 10px #fff}
+.s01 h1{font-size:42px;font-weight:900;letter-spacing:-.02em;margin:30px 0 8px}
+.s01 .slg{font-size:16.5px;color:#e8c9f5;font-weight:500;line-height:1.5}
+.s01 .slg b{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s01 .feats{margin:38px 24px 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.s01 .feat{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);font-size:13px;font-weight:500;color:#eed9f8}
+.s01 .fi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:15px}
+.s01 .bot{margin-top:auto;padding:0 24px 44px;width:100%}
+.s01 .terms{font-size:10.5px;color:var(--mut2);margin-top:14px;line-height:1.5}
+.s01 .terms u{color:var(--mut);text-decoration-color:rgba(255,255,255,.3)}
+
+/* ============ MAP (02 & 09) ============ */
+.smap{background:#150a20}
+.mapfx{position:absolute;inset:0;z-index:0}
+.mapfx svg{width:100%;height:100%}
+.mapfade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,6,25,.92) 0%,transparent 18%,transparent 70%,rgba(19,6,25,.9) 100%);z-index:1;pointer-events:none}
+.smap .shead,.smap .sbar{position:relative;z-index:5}
+.mk{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:5px}
+.mk .mph{width:54px;height:54px;border-radius:19px;border:2.5px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 16px rgba(255,122,89,.35);position:relative;overflow:hidden}
+.mk .mt{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(10,2,16,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.mk.live .mph{border-color:var(--amber)}
+.mk.live::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:72px;height:72px;border-radius:24px;border:2px solid rgba(255,191,0,.55);animation:mpulse 2s ease-out infinite}
+@keyframes mpulse{0%{opacity:1;scale:.86}100%{opacity:0;scale:1.25}}
+.mk.live .mt{background:rgba(255,191,0,.92);color:#2b1500;border-color:transparent}
+.mk.you{z-index:4}
+.mk.you .dot{width:20px;height:20px;border-radius:50%;background:#48b0ff;border:3.5px solid #fff;box-shadow:0 0 0 8px rgba(72,176,255,.25),0 4px 12px rgba(0,0,0,.5)}
+.peek{position:absolute;left:16px;right:16px;bottom:108px;z-index:6;padding:15px 18px;display:flex;align-items:center;gap:13px}
+.peek .pic{width:44px;height:44px;border-radius:14px;flex:none}
+.peek b{font-size:13.5px;display:block}
+.peek small{font-size:11px;color:var(--mut)}
+.peek .arr{margin-left:auto;color:var(--mut);font-size:18px}
+
+/* ============ SCREEN 03 CAMERA ============ */
+.s03 .vf{position:absolute;inset:0}
+.s03 .grid9{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:33.4% 33.4%;opacity:.5}
+.s03 .topc{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:10px}
+.s03 .meta{display:flex;gap:8px}
+.s03 .ctrl{margin-top:auto;position:relative;z-index:5;padding:0 36px 46px;display:flex;align-items:center;justify-content:space-between}
+.shutter{width:80px;height:80px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;background:rgba(255,255,255,.12);backdrop-filter:blur(4px);box-shadow:0 0 0 7px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.4)}
+.shutter i{width:58px;height:58px;border-radius:50%;background:var(--grad);box-shadow:inset 0 2px 4px rgba(255,255,255,.5)}
+.cside{width:52px;height:52px;border-radius:50%;background:rgba(10,2,16,.55);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;backdrop-filter:blur(8px)}
+.cside.off{opacity:.45;position:relative}
+.cside.off::after{content:'';position:absolute;width:58px;height:2px;background:#ff7a8a;transform:rotate(-45deg);border-radius:2px}
+.nogal{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10.5px;color:rgba(255,255,255,.75);z-index:5;font-weight:600;letter-spacing:.04em}
+
+/* ============ SCREEN 04 FEED ============ */
+.fcard{margin:0 16px 16px;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.fcard .photo{height:226px}
+.fmeta{padding:13px 16px 15px}
+.frow{display:flex;align-items:center;gap:10px}
+.fava{width:38px;height:38px;border-radius:13px;flex:none;border:2px solid rgba(255,255,255,.2)}
+.fname{font-size:13.5px;font-weight:700;line-height:1.25}
+.fname small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.fcnt{display:flex;gap:9px;margin-top:12px}
+.av1{background:linear-gradient(135deg,#ff8e72,#a23a8f)}
+.av2{background:linear-gradient(135deg,#48b0ff,#5e2a83)}
+.av3{background:linear-gradient(135deg,#ffc24b,#e25a36)}
+.av4{background:linear-gradient(135deg,#3ddc97,#175e54)}
+.av5{background:linear-gradient(135deg,#ff63f8,#473a8f)}
+.pbadge{position:absolute;top:12px;left:12px;z-index:2}
+.ptime{position:absolute;top:12px;right:12px;z-index:2}
+
+/* ============ SCREEN 05 DETAIL ============ */
+.s05 .photo{position:absolute;inset:0}
+.s05 .ovl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,2,16,.65) 0%,transparent 22%,transparent 40%,rgba(10,2,16,.93) 78%)}
+.s05 .top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:8px 18px}
+.cback{width:40px;height:40px;border-radius:14px;background:rgba(10,2,16,.5);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;backdrop-filter:blur(8px);font-size:17px}
+.s05 .info{margin-top:auto;position:relative;z-index:5;padding:0 20px 18px}
+.tags{display:flex;gap:7px;margin:11px 0 14px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;color:#f3b8ff;padding:5px 11px;border-radius:999px;background:rgba(255,99,248,.13);border:1px solid rgba(255,99,248,.25)}
+.rrow{display:flex;gap:10px;margin-bottom:14px}
+.rbox{flex:1;padding:11px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.rbox b{font-size:18px;font-family:'Montserrat';font-weight:800;display:flex;align-items:center;gap:7px}
+.rbox small{font-size:10px;color:var(--mut);display:block;margin-top:2px;line-height:1.4}
+.rbox.star b{color:#ffd23e}.rbox.heart b{color:#ff8fa0}
+.cmt{display:flex;gap:10px;align-items:flex-start;margin-top:13px}
+.cmt .fava{width:30px;height:30px;border-radius:10px}
+.cmt p{font-size:12px;color:#e8d4f2;line-height:1.45}
+.cmt p b{font-weight:700;color:#fff}
+
+/* ============ SCREEN 06 WALLET ============ */
+.balcard{margin:6px 18px 16px;padding:22px;border-radius:26px;background:linear-gradient(135deg,rgba(255,191,0,.16),rgba(255,99,248,.12));border:1px solid rgba(255,191,0,.3);position:relative;overflow:hidden}
+.balcard::after{content:'';position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,191,0,.25),transparent 70%);top:-60px;right:-40px}
+.balcard small{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.balcard .bal{font-family:'Montserrat';font-size:40px;font-weight:900;display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe9a8,#ffbf00 55%,#c87a00);box-shadow:0 4px 12px rgba(255,191,0,.5),inset 0 -3px 6px rgba(140,80,0,.5);display:inline-grid;place-items:center;font-size:16px;font-weight:900;color:#5e3a00;font-family:'Montserrat';flex:none}
+.coin.sm{width:22px;height:22px;font-size:11px}
+.seclbl{padding:4px 22px 10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
+.pkgs{display:flex;gap:10px;padding:0 18px;margin-bottom:14px}
+.pkg{flex:1;padding:16px 8px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);text-align:center;position:relative}
+.pkg.hot{border-color:rgba(255,191,0,.55);background:rgba(255,191,0,.08)}
+.pkg .hotb{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--grad2);color:#3a1b00;white-space:nowrap}
+.pkg b{font-family:'Montserrat';font-size:19px;font-weight:800;display:block;margin-top:5px}
+.pkg small{font-size:10.5px;color:var(--mut)}
+.pkg .prc{margin-top:9px;font-size:12.5px;font-weight:700;padding:7px 0;border-radius:11px;background:rgba(255,255,255,.08)}
+.pkg.hot .prc{background:var(--grad2);color:#3a1b00}
+.warn{margin:0 18px 16px;padding:13px 15px;border-radius:18px;background:rgba(255,191,0,.07);border:1px solid rgba(255,191,0,.35);font-size:11px;line-height:1.55;color:#ffd98a;display:flex;gap:10px}
+.warn b{color:#ffe9a8}
+.warn u{text-decoration-color:rgba(255,217,138,.5)}
+.hrow{display:flex;align-items:center;gap:12px;padding:11px 22px;font-size:12.5px}
+.hrow+.hrow{border-top:1px solid rgba(255,255,255,.05)}
+.hico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:15px}
+.hico.minus{background:rgba(255,99,248,.13);border:1px solid rgba(255,99,248,.25)}
+.hico.plus{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.3)}
+.hrow b{display:block;font-size:12.5px}
+.hrow small{color:var(--mut2);font-size:10.5px}
+.hsum{margin-left:auto;font-weight:800;font-family:'Montserrat';font-size:14px}
+.hsum.neg{color:#ff8fa0}.hsum.pos{color:#5ce8ab}
+
+/* ============ SCREEN 07 CAPSULE ============ */
+.capshero{margin:6px 18px 14px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.12);position:relative}
+.capshero .photo{height:150px}
+.capshero .cap-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(13,3,20,.88) 75%)}
+.capshero .cin{position:absolute;left:16px;right:16px;bottom:13px}
+.capshero b{font-family:'Montserrat';font-size:16px;font-weight:800}
+.capshero small{font-size:11px;color:var(--mut)}
+.timer{display:flex;gap:9px;justify-content:center;margin:16px 0 6px}
+.tcell{width:64px;padding:11px 0 9px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center}
+.tcell b{font-family:'Montserrat';font-size:23px;font-weight:800;display:block;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tcell small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+.tlabel{text-align:center;font-size:11.5px;color:var(--mut);margin-bottom:14px}
+.partis{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.avstack{display:flex}
+.avstack .fava{width:30px;height:30px;border-radius:50%;margin-left:-9px;border:2.5px solid #130619}
+.avstack .fava:first-child{margin-left:0}
+.partis small{font-size:11.5px;color:var(--mut);font-weight:600}
+.capgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px;margin-bottom:14px}
+.capgrid .cph{aspect-ratio:1;border-radius:16px;position:relative;overflow:hidden}
+.capgrid .cph .photo{position:absolute;inset:0;filter:blur(9px) saturate(1.3);scale:1.25}
+.capgrid .cph::after{content:'🔒';position:absolute;inset:0;display:grid;place-items:center;font-size:15px;background:rgba(13,3,20,.25)}
+.yearago{margin:0 18px;padding:13px 15px;display:flex;gap:12px;align-items:center}
+.yearago .pic{width:52px;height:52px;border-radius:15px;flex:none}
+.yearago b{font-size:12.5px;display:block}
+.yearago small{font-size:10.5px;color:var(--mut)}
+
+/* ============ SCREEN 08 PROFILE ============ */
+.pavatar{width:92px;height:92px;border-radius:32px;margin:8px auto 0;border:3px solid transparent;background:linear-gradient(#130619,#130619) padding-box,var(--grad) border-box;position:relative}
+.pavatar .photo{position:absolute;inset:3px;border-radius:26px}
+.lvl{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--grad2);color:#3a1b00;white-space:nowrap;letter-spacing:.03em}
+.pname{text-align:center;margin-top:18px;font-family:'Montserrat';font-size:20px;font-weight:800}
+.phandle{text-align:center;font-size:12px;color:var(--mut2);margin-bottom:10px}
+.pbadges{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.pstats{display:flex;justify-content:center;gap:0;margin:0 26px 14px;padding:13px 0;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.pstat{flex:1;text-align:center}
+.pstat+.pstat{border-left:1px solid rgba(255,255,255,.07)}
+.pstat b{font-family:'Montserrat';font-size:17px;font-weight:800;display:block}
+.pstat small{font-size:10px;color:var(--mut2);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.prr{display:flex;gap:10px;margin:0 26px 16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 18px}
+.pgrid .photo{aspect-ratio:1;border-radius:15px}
+
+/* ============ SCREEN 09 FRIENDS ============ */
+.privnote{position:absolute;top:118px;left:16px;right:16px;z-index:6;padding:12px 15px;display:flex;gap:11px;align-items:center;font-size:11px;line-height:1.45;color:#d8f5e7;background:rgba(20,40,32,.72);border:1px solid rgba(61,220,151,.35);border-radius:18px;backdrop-filter:blur(10px)}
+.fmk .mph{border-radius:50%;width:50px;height:50px}
+.fmk .st{position:absolute;bottom:22px;right:-2px;width:13px;height:13px;border-radius:50%;border:2.5px solid #150a20;background:#3ddc97}
+.fmk.away .st{background:#8a6da3}
+.fsheet{margin-top:auto;position:relative;z-index:6;background:rgba(15,4,22,.92);backdrop-filter:blur(16px);border-radius:30px 30px 0 0;border-top:1px solid rgba(255,255,255,.1);padding:8px 0 0}
+.fsheet .grab{width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:6px auto 10px}
+.tgl{display:flex;align-items:center;justify-content:space-between;padding:11px 22px;font-size:13px;font-weight:600}
+.tgl small{display:block;font-size:10.5px;color:var(--mut2);font-weight:500}
+.sw{width:46px;height:27px;border-radius:999px;background:rgba(255,255,255,.13);position:relative;flex:none}
+.sw.on{background:var(--grad)}
+.sw::after{content:'';position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sw.on::after{left:22px}
+.frow2{display:flex;align-items:center;gap:12px;padding:10px 22px;font-size:13px}
+.frow2 b{display:block;font-size:13px}
+.frow2 small{font-size:11px;color:var(--mut2)}
+.frow2 .dst{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--mut);text-align:right}
+.frow2 .dst em{display:block;font-style:normal;font-size:9.5px;color:#5ce8ab;font-weight:600}
+.wlog{padding:11px 22px 18px;font-size:11.5px;color:#caa9dd;display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.06);font-weight:600}
+
+/* ============ SCREEN 10 CURATORS ============ */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:18px 24px 6px}
+.pod{text-align:center;flex:1;max-width:104px}
+.pod .pa{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;border:3px solid;position:relative}
+.pod.p1 .pa{width:80px;height:80px;border-color:#ffd23e;box-shadow:0 0 26px rgba(255,191,0,.45)}
+.pod.p2 .pa{border-color:#cfd6e4}.pod.p3 .pa{border-color:#d2925a}
+.pod .crown{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:17px}
+.pod .pa .photo{position:absolute;inset:2px;border-radius:50%}
+.pod b{font-size:12px;display:block}
+.pod small{font-size:10px;color:var(--mut2);display:block}
+.pod .sc{font-family:'Montserrat';font-weight:800;font-size:14px;color:#ffd23e;margin-top:2px}
+.pod .base{margin-top:9px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-bottom:none;display:grid;place-items:center;font-family:'Montserrat';font-weight:900;font-size:20px;color:rgba(255,255,255,.5)}
+.pod.p1 .base{height:58px;background:linear-gradient(180deg,rgba(255,191,0,.22),rgba(255,191,0,.03));border-color:rgba(255,191,0,.35);color:#ffd23e}
+.pod.p2 .base{height:42px}.pod.p3 .base{height:32px}
+.crow{display:flex;align-items:center;gap:12px;padding:10px 22px;font-size:13px}
+.crow .rk{width:22px;font-family:'Montserrat';font-weight:800;color:var(--mut2);font-size:13px;flex:none}
+.crow .fava{width:36px;height:36px}
+.crow b{display:block;font-size:12.5px}
+.crow .diamond{font-size:9px;font-weight:700;color:#7fd8ff;background:rgba(72,176,255,.13);border:1px solid rgba(72,176,255,.3);padding:2.5px 8px;border-radius:999px;display:inline-block;margin-top:2px}
+.crow .sc2{margin-left:auto;font-family:'Montserrat';font-weight:800;font-size:13.5px;color:#ffd23e}
+.merow{margin:10px 16px 0;padding:12px 16px;border-radius:18px;background:rgba(255,99,248,.1);border:1px solid rgba(255,99,248,.3);display:flex;align-items:center;gap:12px;font-size:13px}
+.merow .up{margin-left:auto;color:#5ce8ab;font-weight:800;font-size:12.5px}
+
+/* ============ SCREEN 11 THEME ============ */
+.thero{margin:6px 18px 14px;padding:20px;border-radius:26px;background:linear-gradient(135deg,rgba(255,122,89,.18),rgba(255,99,248,.13));border:1px solid rgba(255,122,89,.35);position:relative;overflow:hidden}
+.thero::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,89,.3),transparent 70%);top:-50px;right:-30px}
+.thero small{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#ffb39e}
+.thero h3{font-family:'Montserrat';font-size:24px;font-weight:900;margin:6px 0 10px}
+.thero .trow{display:flex;align-items:center;gap:10px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.tgrid .titem{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:.92}
+.tgrid .photo{position:absolute;inset:0}
+.tgrid .tov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,2,16,.85));z-index:1}
+.tgrid .tin{position:absolute;left:11px;right:11px;bottom:9px;z-index:2;font-size:11px;font-weight:700}
+.tgrid .tin small{display:flex;gap:8px;font-size:10px;color:#ffd9b8;font-weight:700;margin-top:2px}
+.tgrid .rkb{position:absolute;top:9px;left:9px;z-index:2;width:24px;height:24px;border-radius:9px;background:rgba(10,2,16,.7);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:11px;font-weight:800;font-family:'Montserrat'}
+
+/* ============ SCREEN 12 BATTLE ============ */
+.vsbox{margin:6px 18px 14px;padding:18px;border-radius:26px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+.vsteams{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.vsteam{text-align:center}
+.vsteam .vlogo{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:19px;margin:0 auto 6px}
+.vsteam b{font-size:12.5px;display:block}
+.vsteam small{font-family:'Montserrat';font-weight:800;font-size:15px}
+.vs{font-family:'Montserrat';font-weight:900;font-size:13px;color:var(--mut2)}
+.vsbar{height:12px;border-radius:999px;overflow:hidden;display:flex;background:rgba(255,255,255,.07)}
+.vsbar i{display:block;height:100%}
+.vsbar .a{width:54%;background:linear-gradient(90deg,#ff7a59,#ffbf00);border-radius:999px 0 0 999px}
+.vsbar .b{width:46%;background:linear-gradient(90deg,#8a4df0,#48b0ff);border-radius:0 999px 999px 0;margin-left:auto}
+.vsnote{text-align:center;font-size:10.5px;color:var(--mut);margin-top:9px;font-weight:600}
+.brow{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13px}
+.brow .rk{width:20px;font-family:'Montserrat';font-weight:800;color:var(--mut2);font-size:13px}
+.brow .bl{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;font-size:15px;flex:none}
+.brow b{display:block;font-size:12.5px}
+.brow small{font-size:10.5px;color:var(--mut2)}
+.brow .pts{margin-left:auto;font-family:'Montserrat';font-weight:800;font-size:13px}
+.brow.mine{background:rgba(255,122,89,.09);border-top:1px solid rgba(255,122,89,.25);border-bottom:1px solid rgba(255,122,89,.25)}
+.freshrow{display:flex;gap:8px;padding:4px 18px 0}
+.freshrow .photo{width:72px;height:72px;border-radius:16px;flex:none}
+
+/* ============ LANDING SECTIONS ============ */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.card{padding:32px 28px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gbrd);backdrop-filter:blur(12px);transition:.35s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(380px 200px at var(--mx,50%) var(--my,0%),rgba(255,99,248,.09),transparent 60%);opacity:0;transition:.4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,99,248,.3)}
+.card:hover::before{opacity:1}
+.cico{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:23px;margin-bottom:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+.card p{font-size:14.5px;color:var(--mut);line-height:1.65}
+.card .num{position:absolute;top:24px;right:26px;font-family:'Montserrat';font-weight:900;font-size:15px;color:rgba(255,255,255,.14)}
+
+/* mechanics */
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.cards4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1080px){.cards4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cards4{grid-template-columns:1fr}}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.role .rpct{font-family:'Montserrat';font-weight:900;font-size:38px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.role h3{margin-top:14px}
+
+/* screens showcase */
+.stagehd{display:flex;align-items:center;gap:18px;margin:96px 0 10px}
+.stagehd:first-of-type{margin-top:64px}
+.stagehd .sn{font-family:'Montserrat';font-weight:900;font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:9px 20px;border-radius:999px;background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(255,99,248,.35);white-space:nowrap}
+.stagehd.alt .sn{background:var(--grad2);color:#3a1b00;box-shadow:0 6px 20px rgba(255,191,0,.3)}
+.stagehd .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.25),transparent)}
+.stagehd p{color:var(--mut);font-size:14.5px;white-space:nowrap}
+.scase{display:flex;align-items:center;gap:64px;padding:64px 0}
+.scase.flip{flex-direction:row-reverse}
+.scase .phside{perspective:1400px;flex:none}
+.scase .txt{flex:1;min-width:0}
+.snum{font-family:'Montserrat';font-weight:900;font-size:74px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);margin-bottom:6px}
+.scase h3{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.scase h3 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scase .desc{color:var(--mut);font-size:16px;line-height:1.7;margin-bottom:24px;max-width:520px}
+.feats2{display:flex;flex-direction:column;gap:12px}
+.feat2{display:flex;gap:13px;align-items:flex-start;font-size:14.5px;color:#e4d2ef}
+.feat2 i{width:24px;height:24px;border-radius:8px;background:rgba(61,220,151,.13);border:1px solid rgba(61,220,151,.35);color:#5ce8ab;display:grid;place-items:center;font-size:12px;flex:none;margin-top:2px;font-style:normal;font-weight:800}
+.feat2 b{color:#fff;font-weight:700}
+
+/* money flow */
+.flow{display:flex;align-items:stretch;gap:0;margin:54px 0 22px;flex-wrap:wrap;justify-content:center}
+.fstep{flex:1;min-width:170px;padding:28px 20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gbrd);text-align:center;position:relative}
+.fstep .fic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;margin:0 auto 14px}
+.fstep b{display:block;font-size:15px;font-weight:800;margin-bottom:6px}
+.fstep p{font-size:12.5px;color:var(--mut);line-height:1.5}
+.farr{display:grid;place-items:center;padding:0 10px;color:var(--mag);font-size:22px;font-weight:900}
+.moneynote{margin-top:28px;padding:22px 28px;border-radius:var(--r);background:rgba(61,220,151,.06);border:1px solid rgba(61,220,151,.3);display:flex;gap:16px;align-items:flex-start}
+.moneynote .ic{font-size:22px;flex:none}
+.moneynote p{font-size:14.5px;color:#cdeede;line-height:1.65}
+.moneynote b{color:#fff}
+
+/* legal */
+.legal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.lcard{padding:26px 24px;border-radius:20px;background:var(--glass);border:1px solid var(--gbrd)}
+.lcard .lk{display:inline-flex;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5ce8ab;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.lcard h4{font-size:16px;font-weight:800;margin-bottom:8px}
+.lcard p{font-size:13.5px;color:var(--mut);line-height:1.6}
+
+/* roadmap */
+.rmap{margin-top:64px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rmap::before{content:'';position:absolute;top:27px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--coral),var(--mag),#48b0ff)}
+.rstep{position:relative;padding:62px 26px 30px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gbrd)}
+.rstep .rdot{position:absolute;top:14px;left:26px;width:28px;height:28px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:12px;font-weight:900;font-family:'Montserrat';box-shadow:0 0 0 7px rgba(255,99,248,.14),0 4px 14px rgba(255,99,248,.4)}
+.rstep small{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut2)}
+.rstep h4{font-size:19px;font-weight:800;margin:6px 0 10px}
+.rstep p{font-size:13.5px;color:var(--mut);line-height:1.6}
+.rstep .rtags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.rstep .rtags span{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--mut)}
+
+/* principle band */
+.band{margin:0;padding:74px 0;background:linear-gradient(120deg,rgba(255,122,89,.08),rgba(255,99,248,.07));border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.band blockquote{font-family:'Montserrat';font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.45;max-width:880px;margin:0 auto;text-align:center;letter-spacing:-.01em}
+.band blockquote em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band p{text-align:center;color:var(--mut);margin-top:18px;font-size:15px}
+
+/* CTA */
+.cta{padding:130px 0}
+.ctabox{position:relative;border-radius:36px;padding:80px 40px;text-align:center;background:radial-gradient(120% 160% at 50% -20%,rgba(255,99,248,.2),rgba(20,4,31,.6) 55%);border:1px solid rgba(255,99,248,.3);overflow:hidden}
+.ctabox::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,89,.18),transparent 65%);bottom:-220px;left:-120px}
+.ctabox h2{font-size:clamp(30px,4.4vw,50px);font-weight:900;letter-spacing:-.02em;margin-bottom:18px;position:relative}
+.ctabox .lead{margin:0 auto 38px;position:relative}
+.ctabox .hctas{justify-content:center;margin-bottom:0;position:relative}
+
+/* footer */
+footer{padding:46px 0 40px;border-top:1px solid rgba(255,255,255,.06)}
+footer .fin{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:var(--mut2);font-size:13px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+.reveal.rin{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.rev3d{opacity:0;transform:perspective(1200px) rotateY(-14deg) translateY(50px);transition:opacity 1s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1)}
+.scase.flip .rev3d{transform:perspective(1200px) rotateY(14deg) translateY(50px)}
+.rev3d.rin{opacity:1;transform:perspective(1200px) rotateY(0) translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .cards3,.mech,.roles,.legal{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{grid-template-columns:1fr;gap:70px;text-align:center}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .hctas,.hstats{justify-content:center}
+  .stage{margin-top:10px}
+}
+@media(max-width:900px){
+  .scase,.scase.flip{flex-direction:column;gap:38px;padding:48px 0}
+  .scase .txt{text-align:center}
+  .scase .desc{margin-left:auto;margin-right:auto}
+  .feats2{max-width:480px;margin:0 auto;text-align:left}
+  .rmap{grid-template-columns:1fr}
+  .rmap::before{display:none}
+  .stagehd p{white-space:normal}
+  .nlinks{display:none}
+  .flow{flex-direction:column}
+  .farr{transform:rotate(90deg);padding:8px 0}
+}
+@media(max-width:640px){
+  section{padding:76px 0}
+  .wrap{padding:0 20px}
+  .cards3,.mech,.roles,.legal{grid-template-columns:1fr;gap:16px}
+  .hero{padding:130px 0 60px}
+  .hstats{gap:22px}
+  .pouter{--s:.62}
+  .stage .pside{display:none}
+  .stage .pmain .pouter{--s:.7}
+  .glowring{width:380px;height:380px}
+  .ctabox{padding:56px 22px;border-radius:28px}
+  .btn{padding:13px 22px;font-size:14px}
+  nav .nin{margin:10px 12px 0;padding:10px 14px}
+  .brand{font-size:18px}
+  .bmark{width:31px;height:31px}
+  .snum{font-size:56px}
+  .stagehd{flex-wrap:wrap;gap:12px}
+  .pkgs{flex-wrap:wrap}
+}
+@media(max-width:420px){.pouter{--s:.56}.stage .pmain .pouter{--s:.64}}
+
+</style>
+</head>
+<body><nav id="nav">
+  <div class="nin">
+    <a class="brand" href="#top"><span class="bmark"></span>Момент</a>
+    <div class="nlinks">
+      <a href="#product">Продукт</a>
+      <a href="#mech">Механики</a>
+      <a href="#screens">Экраны</a>
+      <a href="#money">Монетизация</a>
+      <a href="#roadmap">Дорожная карта</a>
+    </div>
+    <a class="btn btn-p btn-sm" href="#invest">Стать инвестором</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal rin">
+      <span class="kicker"><i></i>Социальная сеть реального момента</span>
+      <h1 class="h1">Только настоящее.<br><span class="gx">Здесь и сейчас.</span></h1>
+      <p class="lead">«Момент» — мобильная соцсеть, где <b style="color:#fff">нельзя загрузить старое или обработанное фото</b>. Каждый кадр снят прямо в приложении и подтверждён временем и местом. Лента — это живая карта города.</p>
+      <div class="hctas">
+        <a class="btn btn-p" href="#screens">Смотреть продукт ↓</a>
+        <a class="btn btn-g" href="#invest">Презентация для инвестора</a>
+      </div>
+      <div class="hstats">
+        <div class="hstat"><b><span>100%</span></b><small>подтверждённых кадров</small></div>
+        <div class="hstat"><b><span>12</span></b><small>экранов · 3 этапа запуска</small></div>
+        <div class="hstat"><b><span>0</span></b><small>фейков и нейрокартинок</small></div>
+        <div class="hstat"><b><span>4</span></b><small>источника дохода</small></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="glowring"></div>
+      <div class="pside ps1"><div class="pouter"><div class="phone tilt"><div class="screen s03">
+  <div class="vf photo px1"><div class="sun" style="top:21%;right:22%"></div><div class="skyline" data-sky></div></div>
+  <div class="grid9"></div>
+  <div class="sbar" data-sb></div>
+  <div class="topc">
+    <span class="vb">снято сейчас · подтверждено</span>
+    <div class="meta"><span class="chip">🕒 19:42 · 11 июня</span><span class="chip">📍 ул. Республики</span></div>
+  </div>
+  <div class="ctrl">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="cside off">🖼️</div>
+      <span style="font-size:9px;color:rgba(255,255,255,.65);font-weight:600">галерея</span>
+    </div>
+    <div class="shutter"><i></i></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="cside">🔄</div>
+      <span style="font-size:9px;color:rgba(255,255,255,.65);font-weight:600">камера</span>
+    </div>
+  </div>
+  <p class="nogal">Загрузка из галереи отключена — только реальный момент</p>
+</div></div></div></div>
+      <div class="pside ps2"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead">
+    <div class="slogo"><i></i>Момент</div>
+    <div class="seg"><b>Карта</b><b class="on">Лента</b></div>
+  </div>
+  <div class="fcard">
+    <div class="photo px1" style="height:226px">
+      <span class="vb pbadge">подтверждено</span>
+      <span class="chip ptime">8 мин назад</span>
+    </div>
+    <div class="fmeta">
+      <div class="frow">
+        <div class="fava photo av1"></div>
+        <div class="fname">Лена Морозова<small>Набережная Туры · Тюмень</small></div>
+      </div>
+      <div class="fcnt">
+        <span class="pill heart">♥ 124 · Народный</span>
+        <span class="pill star">★ 36 · Весомый</span>
+      </div>
+    </div>
+  </div>
+  <div class="fcard">
+    <div class="photo px2" style="height:226px">
+      <span class="vb pbadge">подтверждено</span>
+      <span class="chip ptime">23 мин назад</span>
+    </div>
+    <div class="fmeta">
+      <div class="frow">
+        <div class="fava photo av2"></div>
+        <div class="fname">Миша Орлов<small>Цветной бульвар · Тюмень</small></div>
+      </div>
+      <div class="fcnt">
+        <span class="pill heart">♥ 89 · Народный</span>
+        <span class="pill star">★ 12 · Весомый</span>
+      </div>
+    </div>
+  </div>
+  <div class="bnav" data-nav="feed"></div>
+</div></div></div></div>
+      <div class="pmain"><div class="pouter"><div class="phone tilt"><div class="screen smap">
+  <div class="mapfx" data-map></div>
+  <div class="mapfade"></div>
+  <div class="sbar" data-sb></div>
+  <div class="shead">
+    <div class="slogo"><i></i>Момент</div>
+    <div class="seg"><b class="on">Карта</b><b>Лента</b></div>
+  </div>
+  <div style="position:relative;z-index:5;padding:0 20px"><span class="chip">📍 Тюмень · Центральный район</span></div>
+  <div class="mk live" style="top:218px;left:48px"><div class="mph photo px1"></div><span class="mt">сейчас</span></div>
+  <div class="mk" style="top:298px;right:64px"><div class="mph photo px3"></div><span class="mt">5 мин</span></div>
+  <div class="mk" style="top:420px;left:120px"><div class="mph photo px5"></div><span class="mt">12 мин</span></div>
+  <div class="mk" style="top:520px;right:88px"><div class="mph photo px6"></div><span class="mt">28 мин</span></div>
+  <div class="mk" style="top:386px;right:20px"><div class="mph photo px8"></div><span class="mt">41 мин</span></div>
+  <div class="mk you" style="top:556px;left:178px"><div class="dot"></div><span class="mt">Вы</span></div>
+  <div class="peek gcard">
+    <div class="pic photo px1"></div>
+    <div><b>14 моментов рядом</b><small>за последний час · Центральный район</small></div>
+    <span class="arr">›</span>
+  </div>
+  <div class="bnav" data-nav="map"></div>
+</div></div></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="product">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Проблема</span>
+      <h2 class="h2">Лентам больше <em>не верят</em></h2>
+      <p class="lead">Соцсети превратились в витрину: отфильтрованное прошлое, постановочные кадры и поток нейрокартинок. Доверие к фотографии — новая дефицитная валюта.</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal"><span class="num">01</span><div class="cico" style="background:rgba(255,99,248,.1);border-color:rgba(255,99,248,.3)">🤖</div><h3>Нейроконтент неотличим</h3><p>Генеративные изображения заполняют ленты. Пользователь больше не может понять, что на фото — реальность или синтез. Платформы не дают ответа.</p></div>
+      <div class="card reveal d1"><span class="num">02</span><div class="cico" style="background:rgba(255,122,89,.1);border-color:rgba(255,122,89,.3)">🎭</div><h3>Витрина вместо жизни</h3><p>Вылизанные посты из архива недельной давности не отвечают на главный вопрос горожанина: «что происходит вокруг меня прямо сейчас?»</p></div>
+      <div class="card reveal d2"><span class="num">03</span><div class="cico" style="background:rgba(255,191,0,.1);border-color:rgba(255,191,0,.3)">📍</div><h3>Город — слепая зона</h3><p>Ни одна соцсеть не показывает живую, проверяемую картину района в реальном времени. Эта ниша свободна — её занимает «Момент».</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <blockquote class="reveal">Главный актив продукта — <em>«подтверждённо настоящее»</em>. Каждая фича проходит один фильтр: усиливает ли она ценность реального момента?</blockquote>
+    <p class="reveal d1">Сознательное ограничение: никаких механик на FOMO, тревоге и удержании любой ценой. Это часть позиционирования.</p>
+  </div>
+</div>
+
+<section id="mech">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Решение · ключевые механики</span>
+      <h2 class="h2">Антифрод-ядро и честная <em>экономика внимания</em></h2>
+      <p class="lead">Семь механик, которые образуют замкнутую систему доверия — от съёмки до рейтингов и денег.</p>
+    </div>
+    <div class="mech">
+      <div class="card reveal"><div class="cico" style="background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.3)">✅</div><h3>Реальный момент</h3><p>Съёмка только внутри приложения, без доступа к галерее. Метка времени и геопозиции, бейдж «снято сейчас · подтверждено». Это основа доверия и главное отличие.</p></div>
+      <div class="card reveal d1"><div class="cico" style="background:rgba(255,122,89,.1);border-color:rgba(255,122,89,.3)">🗺️</div><h3>Живая карта</h3><p>Лента привязана к карте города: моменты — маркеры в местах съёмки с меткой давности. Зритель видит, что происходит рядом прямо сейчас.</p></div>
+      <div class="card reveal d2"><div class="cico" style="background:rgba(255,99,248,.1);border-color:rgba(255,99,248,.3)">⚖️</div><h3>Двойной рейтинг</h3><p>Народный — бесплатные сердца, массовый отклик. Весомый — платные голоса монетами, подарок автору. Считаются и показываются раздельно.</p></div>
+      <div class="card reveal"><div class="cico" style="background:rgba(255,191,0,.1);border-color:rgba(255,191,0,.3)">🪙</div><h3>Внутренняя валюта</h3><p>Монеты покупаются пакетами и тратятся только на Весомые голоса. Невыводимы, необменны, непередаваемы — юридически чистая модель предоплаченной услуги.</p></div>
+      <div class="card reveal d1"><div class="cico" style="background:rgba(72,176,255,.1);border-color:rgba(72,176,255,.3)">⏳</div><h3>Капсула памяти</h3><p>Совместный архив места или события, который открывается в назначенный день. «Здесь год назад» — эмоциональный крючок и база премиум-подписки.</p></div>
+      <div class="card reveal d2"><div class="cico" style="background:rgba(127,216,255,.1);border-color:rgba(127,216,255,.3)">💎</div><h3>Рейтинг кураторов</h3><p>«Глаз-алмаз»: рано нашёл будущий топ — вырос в рейтинге. Награды только нематериальные: статусы, уровни, ранний доступ. Затухание при простое.</p></div>
+      <div class="card reveal" style="grid-column:1/-1"><div class="cico" style="background:rgba(92,232,171,.1);border-color:rgba(92,232,171,.3)">🛡️</div><h3>Защита от «кто богаче — тот в топе»</h3><p>Вес голосов учитывает разнообразие голосующих: сто человек по одному голосу весят больше, чем один «кит» со ста голосами. Бесплатный дневной лимит голосов за репутацию даёт активному небогатому куратору реальное влияние. Рейтинг невозможно просто купить — и это защищает главный актив: доверие.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roles" style="padding-top:0">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Аудитория</span>
+      <h2 class="h2">Три роли — <em>одна экосистема</em></h2>
+      <p class="lead">Один пользователь может совмещать все три роли. Старт — в одном городе (Тюмень) для плотности живой карты, затем масштабирование.</p>
+    </div>
+    <div class="roles">
+      <div class="card role reveal"><div class="rpct">✦</div><h3 style="font-size:19px;font-weight:800;margin-bottom:10px">Авторы</h3><p>Снимают и публикуют моменты. Получают признание, рейтинги и реальный доход от Весомых голосов и B2B-заказов.</p></div>
+      <div class="card role reveal d1"><div class="rpct">★</div><h3 style="font-size:19px;font-weight:800;margin-bottom:10px">Кураторы</h3><p>Голосуют за чужие моменты, формируют рейтинги. Получают статус «глаз-алмаз», уровни и ранний доступ к функциям.</p></div>
+      <div class="card role reveal d2"><div class="rpct">90%</div><h3 style="font-size:19px;font-weight:800;margin-bottom:10px">Зрители</h3><p>Молчаливое большинство. Листают живую карту ради пользы «что происходит рядом» — продукт ценен им даже без публикаций. Они же — покупатели монет.</p></div>
+    </div>
+  </div>
+</section>
+<section id="screens" style="padding-top:60px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Продукт · 12 экранов</span>
+      <h2 class="h2">Не идея на салфетке — <em>готовый продукт</em></h2>
+      <p class="lead">Полная карта приложения по трём этапам запуска. Каждый экран закрывает конкретную механику и юридическое требование.</p>
+    </div>
+
+    <div class="stagehd reveal"><span class="sn">Этап 1 · MVP-ядро</span><span class="ln"></span><p>8 экранов · запуск в одном городе</p></div>
+
+    <div class="scase">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen s01">
+  <div class="sbar" data-sb></div>
+  <div class="mark"></div>
+  <h1>Момент</h1>
+  <div class="slg">Только настоящее.<br><b>Здесь и сейчас.</b></div>
+  <div class="feats">
+    <div class="feat"><span class="fi" style="background:rgba(255,122,89,.15);border:1px solid rgba(255,122,89,.35)">📸</span>Съёмка только в приложении — без галереи и фильтров</div>
+    <div class="feat"><span class="fi" style="background:rgba(255,191,0,.13);border:1px solid rgba(255,191,0,.35)">🕒</span>Каждый кадр подтверждён временем и местом съёмки</div>
+    <div class="feat"><span class="fi" style="background:rgba(255,99,248,.13);border:1px solid rgba(255,99,248,.35)">🗺️</span>Живая карта города: что происходит рядом прямо сейчас</div>
+  </div>
+  <div class="bot">
+    <div class="sbtn">Начать</div>
+    <p class="terms">Продолжая, вы принимаете <u>условия использования</u><br>и <u>политику конфиденциальности</u></p>
+  </div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">01</div>
+        <h3>Заставка / <span>Онбординг</span></h3>
+        <p class="desc">Первая встреча с брендом. За десять секунд пользователь понимает три вещи: здесь нельзя фейкануть, каждый кадр подтверждён, а лента — это живой город. Тон — «только настоящее», без обещаний дофаминовых каруселей.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Слоган-позиционирование</b> «Только настоящее. Здесь и сейчас.»</span></div>
+          <div class="feat2"><i>✓</i><span><b>Три ценности продукта</b> до первого тапа — съёмка in-app, подтверждение, живая карта</span></div>
+          <div class="feat2"><i>✓</i><span><b>Согласие с условиями</b> и политикой конфиденциальности (152-ФЗ) с первого экрана</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase flip">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen smap">
+  <div class="mapfx" data-map></div>
+  <div class="mapfade"></div>
+  <div class="sbar" data-sb></div>
+  <div class="shead">
+    <div class="slogo"><i></i>Момент</div>
+    <div class="seg"><b class="on">Карта</b><b>Лента</b></div>
+  </div>
+  <div style="position:relative;z-index:5;padding:0 20px"><span class="chip">📍 Тюмень · Центральный район</span></div>
+  <div class="mk live" style="top:218px;left:48px"><div class="mph photo px1"></div><span class="mt">сейчас</span></div>
+  <div class="mk" style="top:298px;right:64px"><div class="mph photo px3"></div><span class="mt">5 мин</span></div>
+  <div class="mk" style="top:420px;left:120px"><div class="mph photo px5"></div><span class="mt">12 мин</span></div>
+  <div class="mk" style="top:520px;right:88px"><div class="mph photo px6"></div><span class="mt">28 мин</span></div>
+  <div class="mk" style="top:386px;right:20px"><div class="mph photo px8"></div><span class="mt">41 мин</span></div>
+  <div class="mk you" style="top:556px;left:178px"><div class="dot"></div><span class="mt">Вы</span></div>
+  <div class="peek gcard">
+    <div class="pic photo px1"></div>
+    <div><b>14 моментов рядом</b><small>за последний час · Центральный район</small></div>
+    <span class="arr">›</span>
+  </div>
+  <div class="bnav" data-nav="map"></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">02</div>
+        <h3>Живая <span>карта</span></h3>
+        <p class="desc">Главный экран продукта. Моменты — это маркеры на карте района с меткой давности: «сейчас», «5 мин», «28 мин». Зритель открывает приложение и мгновенно видит пульс города. Именно этот экран отвечает за ценность для молчаливых 90% аудитории.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Маркеры-фотографии</b> в местах съёмки, живые публикации подсвечены пульсацией</span></div>
+          <div class="feat2"><i>✓</i><span><b>Тумблер «Карта / Лента»</b> — два режима потребления одного контента</span></div>
+          <div class="feat2"><i>✓</i><span><b>Сводка района</b> «14 моментов рядом за час» — крючок для входа в ленту</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen s03">
+  <div class="vf photo px1"><div class="sun" style="top:21%;right:22%"></div><div class="skyline" data-sky></div></div>
+  <div class="grid9"></div>
+  <div class="sbar" data-sb></div>
+  <div class="topc">
+    <span class="vb">снято сейчас · подтверждено</span>
+    <div class="meta"><span class="chip">🕒 19:42 · 11 июня</span><span class="chip">📍 ул. Республики</span></div>
+  </div>
+  <div class="ctrl">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="cside off">🖼️</div>
+      <span style="font-size:9px;color:rgba(255,255,255,.65);font-weight:600">галерея</span>
+    </div>
+    <div class="shutter"><i></i></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="cside">🔄</div>
+      <span style="font-size:9px;color:rgba(255,255,255,.65);font-weight:600">камера</span>
+    </div>
+  </div>
+  <p class="nogal">Загрузка из галереи отключена — только реальный момент</p>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">03</div>
+        <h3>Камера — <span>антифрод-ядро</span></h3>
+        <p class="desc">Сердце доверия. Снять можно только здесь и только сейчас: доступа к галерее нет физически, кнопка перечёркнута. Кадр в момент съёмки получает метку времени и геопозиции — и бейдж «снято сейчас · подтверждено», который сопровождает фото везде.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Без загрузки из галереи</b> — невозможно опубликовать старое или обработанное фото</span></div>
+          <div class="feat2"><i>✓</i><span><b>Метки времени и места</b> прямо в видоискателе ещё до съёмки</span></div>
+          <div class="feat2"><i>✓</i><span><b>Бейдж подтверждения</b> — визуальный знак качества каждого кадра в системе</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase flip">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead">
+    <div class="slogo"><i></i>Момент</div>
+    <div class="seg"><b>Карта</b><b class="on">Лента</b></div>
+  </div>
+  <div class="fcard">
+    <div class="photo px1" style="height:226px">
+      <span class="vb pbadge">подтверждено</span>
+      <span class="chip ptime">8 мин назад</span>
+    </div>
+    <div class="fmeta">
+      <div class="frow">
+        <div class="fava photo av1"></div>
+        <div class="fname">Лена Морозова<small>Набережная Туры · Тюмень</small></div>
+      </div>
+      <div class="fcnt">
+        <span class="pill heart">♥ 124 · Народный</span>
+        <span class="pill star">★ 36 · Весомый</span>
+      </div>
+    </div>
+  </div>
+  <div class="fcard">
+    <div class="photo px2" style="height:226px">
+      <span class="vb pbadge">подтверждено</span>
+      <span class="chip ptime">23 мин назад</span>
+    </div>
+    <div class="fmeta">
+      <div class="frow">
+        <div class="fava photo av2"></div>
+        <div class="fname">Миша Орлов<small>Цветной бульвар · Тюмень</small></div>
+      </div>
+      <div class="fcnt">
+        <span class="pill heart">♥ 89 · Народный</span>
+        <span class="pill star">★ 12 · Весомый</span>
+      </div>
+    </div>
+  </div>
+  <div class="bnav" data-nav="feed"></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">04</div>
+        <h3>Лента <span>моментов</span></h3>
+        <p class="desc">Вертикальный список карточек для тех, кому удобнее листать, а не смотреть карту. Автор, место, давность — и два раздельных счётчика: Народный (бесплатные сердца) и Весомый (платные звёзды). Пользователь с первого взгляда отличает массовый отклик от денежной поддержки.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Два счётчика раздельно</b> — ♥ Народный и ★ Весомый никогда не смешиваются</span></div>
+          <div class="feat2"><i>✓</i><span><b>Бейдж «подтверждено»</b> и давность на каждой карточке</span></div>
+          <div class="feat2"><i>✓</i><span><b>Тап по карточке</b> → детальный просмотр с голосованием</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen s05">
+  <div class="photo px1"><div class="sun" style="top:24%;right:24%"></div><div class="skyline" data-sky></div></div>
+  <div class="ovl"></div>
+  <div class="sbar" data-sb></div>
+  <div class="top">
+    <div class="cback">‹</div>
+    <span class="vb">снято сейчас · подтверждено</span>
+  </div>
+  <div class="info">
+    <div class="frow">
+      <div class="fava photo av1"></div>
+      <div class="fname">Лена Морозова<small>Набережная Туры · 19:42, 8 мин назад</small></div>
+    </div>
+    <div class="tags"><span class="tag">#закат</span><span class="tag">#набережная</span><span class="tag">#тюмень</span></div>
+    <div class="rrow">
+      <div class="rbox heart"><b>♥ 124</b><small>Народный рейтинг — бесплатные сердца зрителей</small></div>
+      <div class="rbox star"><b>★ 36</b><small>Весомый рейтинг — голоса монетами, подарок автору</small></div>
+    </div>
+    <div class="sbtn">★ Проголосовать монетой</div>
+    <p style="text-align:center;font-size:10px;color:var(--mut2);margin-top:8px">1 монета = голос-подарок автору · влияет на рейтинг сильнее</p>
+    <div class="cmt">
+      <div class="fava photo av2"></div>
+      <p><b>Миша Орлов</b> · Это лучший закат недели, и он настоящий 🔥</p>
+    </div>
+  </div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">05</div>
+        <h3>Детальный просмотр <span>и голосование</span></h3>
+        <p class="desc">Фото на весь экран — момент во всей красе. Под ним оба рейтинга с пояснениями и главная монетизационная кнопка продукта: «Проголосовать монетой». Голос — это подарок автору, прозрачный и эмоциональный. Здесь зритель превращается в куратора.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Пояснение каждого рейтинга</b> — пользователь понимает, за что платит</span></div>
+          <div class="feat2"><i>✓</i><span><b>Голос = подарок автору</b> — формулировка, юридически отличающая нас от ставок</span></div>
+          <div class="feat2"><i>✓</i><span><b>Теги, место, время и комментарии</b> — полный контекст момента</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase flip">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Кошелёк</div><span class="chip">Оферта ›</span></div>
+  <div class="balcard">
+    <small>Ваш баланс</small>
+    <div class="bal"><span class="coin">М</span>120 монет</div>
+    <div class="sbtn" style="padding:12px">Пополнить баланс</div>
+  </div>
+  <div class="seclbl">Пакеты монет</div>
+  <div class="pkgs">
+    <div class="pkg"><span class="coin sm" style="margin:0 auto">М</span><b>100</b><small>монет</small><div class="prc">99 ₽</div></div>
+    <div class="pkg hot"><span class="hotb">Популярный</span><span class="coin sm" style="margin:0 auto">М</span><b>550</b><small>монет</small><div class="prc">449 ₽</div></div>
+    <div class="pkg"><span class="coin sm" style="margin:0 auto">М</span><b>1200</b><small>монет</small><div class="prc">899 ₽</div></div>
+  </div>
+  <div class="warn"><span>⚠️</span><span><b>Монеты — внутренняя валюта.</b> Их нельзя вывести, обменять на деньги или передать другим пользователям. Покупка невозвратна — <u>оферта</u>.</span></div>
+  <div class="seclbl">История операций</div>
+  <div class="hrow"><div class="hico minus">★</div><div><b>Голос за момент @lena_m</b><small>сегодня, 19:44</small></div><span class="hsum neg">−1</span></div>
+  <div class="hrow"><div class="hico plus">🪙</div><div><b>Пакет «550 монет»</b><small>вчера, 21:10</small></div><span class="hsum pos">+550</span></div>
+  <div class="hrow"><div class="hico minus">★</div><div><b>Голос за момент @nikita</b><small>вчера, 20:02</small></div><span class="hsum neg">−1</span></div>
+  <div class="bnav" data-nav="prof"></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">06</div>
+        <h3>Кошелёк — <span>прозрачная экономика</span></h3>
+        <p class="desc">Баланс, пакеты пополнения и история операций. Ключевой элемент — заметная плашка о невыводимости: монеты нельзя обналичить, обменять или передать. Это не мелкий шрифт, а часть интерфейса — так продукт защищает себя от статуса «денежного суррогата» и претензий регулятора.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Пакеты монет</b> — классическая модель предоплаченных голосов (как ВК и Twitch)</span></div>
+          <div class="feat2"><i>✓</i><span><b>Плашка о невыводимости</b> со ссылкой на оферту — юридическая броня в UI</span></div>
+          <div class="feat2"><i>✓</i><span><b>История операций</b> — каждый потраченный голос виден и объясним</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Капсула памяти</div><span class="chip">+ Создать</span></div>
+  <div class="capshero">
+    <div class="photo px6" style="height:150px"></div>
+    <div class="cap-ov"></div>
+    <div class="cin"><b>Набережная Туры · Выпускной-2026</b><br><small>совместный архив · откроется 11 июня 2027</small></div>
+  </div>
+  <div class="timer">
+    <div class="tcell"><b>364</b><small>дня</small></div>
+    <div class="tcell"><b>07</b><small>часов</small></div>
+    <div class="tcell"><b>26</b><small>минут</small></div>
+    <div class="tcell"><b>12</b><small>секунд</small></div>
+  </div>
+  <p class="tlabel">до открытия капсулы</p>
+  <div class="partis">
+    <div class="avstack"><div class="fava photo av1"></div><div class="fava photo av2"></div><div class="fava photo av3"></div><div class="fava photo av4"></div></div>
+    <small>Лена, Миша и ещё 45 участников</small>
+  </div>
+  <div class="capgrid">
+    <div class="cph"><div class="photo px1"></div></div>
+    <div class="cph"><div class="photo px3"></div></div>
+    <div class="cph"><div class="photo px5"></div></div>
+  </div>
+  <div class="yearago gcard">
+    <div class="pic photo px3"></div>
+    <div><b>Здесь год назад</b><small>лучший кадр района вернулся из заморозки</small></div>
+    <span class="arr" style="margin-left:auto;color:var(--mut)">›</span>
+  </div>
+  <div class="bnav" data-nav="caps"></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">07</div>
+        <h3>Капсула <span>памяти</span></h3>
+        <p class="desc">Совместный архив события или места, который откроется в назначенный день: выпускной, фестиваль, набережная летом. Таймер, участники и заблюренные кадры создают предвкушение. Механика «здесь год назад» возвращает лучшие кадры района — эмоциональный крючок и фундамент премиум-подписки.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Таймер открытия</b> — ожидание как ценность, а не FOMO-давление</span></div>
+          <div class="feat2"><i>✓</i><span><b>Коллективная память</b> — 47 участников наполняют одну капсулу</span></div>
+          <div class="feat2"><i>✓</i><span><b>Премиум-потенциал:</b> фотокнига, «твой год в моментах», экспорт</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase flip">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Профиль</div><span class="chip">⚙️</span></div>
+  <div class="pavatar"><div class="photo av1"></div><span class="lvl">Куратор · 7 уровень</span></div>
+  <div class="pname">Артём Халецкий</div>
+  <div class="phandle">@artem · Тюмень</div>
+  <div class="pbadges"><span class="chip" style="color:#7fd8ff;border-color:rgba(72,176,255,.35);background:rgba(72,176,255,.1)">💎 Глаз-алмаз</span><span class="chip" style="color:#ffb39e;border-color:rgba(255,122,89,.35);background:rgba(255,122,89,.1)">🔥 Серия 12 дней</span></div>
+  <div class="pstats">
+    <div class="pstat"><b>86</b><small>моментов</small></div>
+    <div class="pstat"><b>1 240</b><small>подписчики</small></div>
+    <div class="pstat"><b>340</b><small>подписки</small></div>
+  </div>
+  <div class="prr">
+    <div class="rbox heart"><b>♥ 4 802</b><small>Народный рейтинг собран</small></div>
+    <div class="rbox star"><b>★ 1 245</b><small>Весомый рейтинг собран</small></div>
+  </div>
+  <div class="pgrid">
+    <div class="photo px1"></div><div class="photo px4"></div><div class="photo px6"></div>
+  </div>
+  <div class="bnav" data-nav="prof"></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">08</div>
+        <h3>Профиль <span>автора и куратора</span></h3>
+        <p class="desc">Витрина репутации. Уровень куратора, бейдж «глаз-алмаз», серия активности и два собранных рейтинга — раздельно, как и везде в продукте. Сетка моментов показывает историю автора: всё снято вживую, других фото тут не бывает.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Уровень куратора и бейджи</b> — нематериальная мотивация в действии</span></div>
+          <div class="feat2"><i>✓</i><span><b>♥ и ★ собранные раздельно</b> — честная статистика признания</span></div>
+          <div class="feat2"><i>✓</i><span><b>Серия дней</b> — мягкая регулярность без страха потери</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stagehd alt reveal"><span class="sn">Этап 2 · Социальный слой</span><span class="ln"></span><p>удержание через связи</p></div>
+
+    <div class="scase">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen smap">
+  <div class="mapfx" data-map></div>
+  <div class="mapfade"></div>
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Карта друзей</div><span class="chip">👻 Призрак</span></div>
+  <div class="privnote">🛡️<span><b>Гео выключено по умолчанию.</b> Вы сами выбираете, кто и когда видит вас на карте.</span></div>
+  <div class="mk fmk" style="top:250px;left:70px"><div class="mph photo av1"></div><span class="st"></span><span class="mt">Лена · 400 м</span></div>
+  <div class="mk fmk away" style="top:330px;right:70px"><div class="mph photo av3"></div><span class="st"></span><span class="mt">Миша · 2,1 км</span></div>
+  <div class="mk you" style="top:420px;left:178px"><div class="dot"></div><span class="mt">Вы</span></div>
+  <div class="fsheet">
+    <div class="grab"></div>
+    <div class="tgl"><div>Призрачный режим<small>вас никто не видит на карте</small></div><div class="sw on"></div></div>
+    <div class="frow2"><div class="fava photo av1"></div><div><b>Лена Морозова</b><small>видит вашу геопозицию</small></div><div class="dst">400 м<em>онлайн</em></div></div>
+    <div class="frow2"><div class="fava photo av3"></div><div><b>Миша Орлов</b><small>видимость: только статус</small></div><div class="dst">2,1 км<em>20 мин назад</em></div></div>
+    <div class="frow2"><div class="fava photo av5"></div><div><b>Соня Литвин</b><small>локация заморожена вами</small></div><div class="dst">—<em>скрыто</em></div></div>
+    <div class="wlog">👁️ Кто смотрел мою карту · 3 за неделю <span style="margin-left:auto">›</span></div>
+  </div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">09</div>
+        <h3>Карта друзей — <span>приватность по умолчанию</span></h3>
+        <p class="desc">Zenly-механика, сделанная правильно: гео выключено по умолчанию, и пользователь сам решает, кто и когда его видит. Призрачный режим, заморозка локации, разная видимость для разных друзей и журнал «кто смотрел мою карту». Соответствие 152-ФЗ заложено в дизайн, а не прикручено потом.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Приватность по умолчанию</b> — гео не шарится, пока пользователь сам не включил</span></div>
+          <div class="feat2"><i>✓</i><span><b>Призрачный режим и заморозка</b> — гранулярный контроль на каждого друга</span></div>
+          <div class="feat2"><i>✓</i><span><b>Защита несовершеннолетних:</b> для младших аккаунтов гео — только взаимным друзьям</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase flip">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Кураторы недели</div><span class="chip">неделя 24</span></div>
+  <div class="podium">
+    <div class="pod p2"><div class="pa"><div class="photo av2"></div></div><b>Миша</b><small>9 уровень</small><div class="sc">1 840</div><div class="base">2</div></div>
+    <div class="pod p1"><div class="pa"><span class="crown">👑</span><div class="photo av1"></div></div><b>Лена</b><small>11 уровень · 💎</small><div class="sc">2 450</div><div class="base">1</div></div>
+    <div class="pod p3"><div class="pa"><div class="photo av4"></div></div><b>Соня</b><small>8 уровень</small><div class="sc">1 520</div><div class="base">3</div></div>
+  </div>
+  <div class="crow"><span class="rk">4</span><div class="fava photo av5"></div><div><b>Никита Васнецов</b><span class="diamond">💎 глаз-алмаз</span></div><span class="sc2">1 310</span></div>
+  <div class="crow"><span class="rk">5</span><div class="fava photo av3"></div><div><b>Оля Демидова</b><span class="diamond" style="color:var(--mut);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)">6 уровень</span></div><span class="sc2">1 280</span></div>
+  <div class="crow"><span class="rk">6</span><div class="fava photo av2"></div><div><b>Денис Крылов</b><span class="diamond" style="color:var(--mut);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)">6 уровень</span></div><span class="sc2">1 145</span></div>
+  <div class="merow"><div class="fava photo av1" style="width:34px;height:34px"></div><div><b>Моё место · #17</b></div><span class="up">↑ 4 за неделю</span></div>
+  <p style="text-align:center;font-size:10.5px;color:var(--mut2);margin-top:12px;padding:0 30px">Рано находите будущие топ-кадры — растите в рейтинге. Награды: статусы, уровни и ранний доступ.</p>
+  <div class="bnav" data-nav=""></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">10</div>
+        <h3>Кураторы <span>недели</span></h3>
+        <p class="desc">Пьедестал для тех, кто рано и точно находит лучшие кадры. «Глаз-алмаз» — статус, который нельзя купить: он зарабатывается вкусом, а не кошельком. Награды только нематериальные — уровни, бейджи, ранний доступ. Рейтинг затухает при простое, поэтому топ всегда живой.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Пьедестал топ-3 и «моё место»</b> — личная цель для каждого куратора</span></div>
+          <div class="feat2"><i>✓</i><span><b>Без денежных призов</b> — осознанный юридический выбор (не азартная механика)</span></div>
+          <div class="feat2"><i>✓</i><span><b>Затухание рейтинга</b> — статус надо поддерживать активностью</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stagehd reveal"><span class="sn">Этап 3 · Комьюнити</span><span class="ln"></span><p>групповая идентичность и масштабирование</p></div>
+
+    <div class="scase">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Тема дня</div><span class="chip">🔥 1 248 участников</span></div>
+  <div class="thero">
+    <small>Тема дня · 11 июня</small>
+    <h3>«Утренний город»</h3>
+    <div class="trow">
+      <span class="chip" style="background:rgba(10,2,16,.45)">⏳ до конца 6:12:44</span>
+      <div class="sbtn" style="padding:10px 18px;font-size:12.5px;margin-left:auto">📷 Снять на тему</div>
+    </div>
+  </div>
+  <div class="seclbl">Лучшие работы дня</div>
+  <div class="tgrid">
+    <div class="titem"><div class="photo px6"></div><div class="tov"></div><span class="rkb">1</span><div class="tin">Лена М.<small><span>♥ 312</span><span style="color:#ffd23e">★ 84</span></small></div></div>
+    <div class="titem"><div class="photo px3"></div><div class="tov"></div><span class="rkb">2</span><div class="tin">Никита В.<small><span>♥ 268</span><span style="color:#ffd23e">★ 61</span></small></div></div>
+    <div class="titem"><div class="photo px8"></div><div class="tov"></div><span class="rkb">3</span><div class="tin">Соня Л.<small><span>♥ 214</span><span style="color:#ffd23e">★ 47</span></small></div></div>
+    <div class="titem"><div class="photo px7"></div><div class="tov"></div><span class="rkb">4</span><div class="tin">Миша О.<small><span>♥ 188</span><span style="color:#ffd23e">★ 32</span></small></div></div>
+  </div>
+  <div class="bnav" data-nav="feed"></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">11</div>
+        <h3>Тема <span>дня</span></h3>
+        <p class="desc">Ежедневное творческое задание для всего города: «Утренний город», «Окно напротив», «Первый снег». Общая тема превращает разрозненных авторов в комьюнити, а таймер до конца дня создаёт ритм без давления — пропустил, и ничего страшного: завтра новая тема.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Таймер и лучшие работы дня</b> — соревнование на вкус, не на бюджет</span></div>
+          <div class="feat2"><i>✓</i><span><b>Кнопка «Снять на тему»</b> ведёт прямо в камеру — короткая петля участия</span></div>
+          <div class="feat2"><i>✓</i><span><b>Ежедневный инфоповод</b> для build-in-public и соцсетей проекта</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scase flip">
+      <div class="phside reveal rev3d"><div class="pouter"><div class="phone tilt"><div class="screen">
+  <div class="sbar" data-sb></div>
+  <div class="shead"><div class="stitle">Битва районов</div><span class="chip">финал в вс</span></div>
+  <div class="vsbox">
+    <div class="vsteams">
+      <div class="vsteam"><div class="vlogo" style="background:linear-gradient(135deg,rgba(255,122,89,.3),rgba(255,191,0,.2));border:1px solid rgba(255,122,89,.4)">🏙️</div><b>Центр</b><small style="color:#ffb39e">12 480</small></div>
+      <span class="vs">VS</span>
+      <div class="vsteam"><div class="vlogo" style="background:linear-gradient(135deg,rgba(138,77,240,.3),rgba(72,176,255,.2));border:1px solid rgba(72,176,255,.4)">🌉</div><b>Заречный</b><small style="color:#9bcfff">11 920</small></div>
+    </div>
+    <div class="vsbar"><i class="a"></i><i class="b"></i></div>
+    <p class="vsnote">Вы играете за Центр · ваш момент принёс +12 очков</p>
+  </div>
+  <div class="brow mine"><span class="rk">1</span><div class="bl" style="background:rgba(255,122,89,.18)">🏙️</div><div><b>Центр</b><small>438 моментов за неделю</small></div><span class="pts" style="color:#ffb39e">12 480</span></div>
+  <div class="brow"><span class="rk">2</span><div class="bl" style="background:rgba(72,176,255,.14)">🌉</div><div><b>Заречный</b><small>402 момента за неделю</small></div><span class="pts">11 920</span></div>
+  <div class="brow"><span class="rk">3</span><div class="bl" style="background:rgba(255,255,255,.07)">🌳</div><div><b>Калинина</b><small>317 моментов за неделю</small></div><span class="pts">9 340</span></div>
+  <div class="brow"><span class="rk">4</span><div class="bl" style="background:rgba(255,255,255,.07)">🏟️</div><div><b>Дом Обороны</b><small>266 моментов за неделю</small></div><span class="pts">7 980</span></div>
+  <div class="seclbl" style="padding-top:12px">Свежие работы Центра</div>
+  <div class="freshrow"><div class="photo px1"></div><div class="photo px3"></div><div class="photo px8"></div><div class="photo px6"></div></div>
+  <div class="bnav" data-nav=""></div>
+</div></div></div></div>
+      <div class="txt reveal">
+        <div class="snum">12</div>
+        <h3>Битва <span>районов</span></h3>
+        <p class="desc">Центр против Заречного: районы соревнуются качеством и количеством живых моментов. Каждый подтверждённый кадр приносит очки своему району. Групповая идентичность — самый дешёвый и мощный драйвер удержания, а заодно готовый шаблон масштабирования: город против города.</p>
+        <div class="feats2">
+          <div class="feat2"><i>✓</i><span><b>Очки за моменты</b> — побеждает активность, а не кошельки</span></div>
+          <div class="feat2"><i>✓</i><span><b>Свежие работы района</b> — витрина и социальное доказательство</span></div>
+          <div class="feat2"><i>✓</i><span><b>Масштабирование:</b> механика тиражируется на новые города без доработок</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<script>
+/* ===== screen runtime: status bar, bottom nav, map, skyline ===== */
+(function(){
+var SB='<span>9:41</span><span class="sic">'+
+'<svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" width="3" height="11" rx="1"/></svg>'+
+'<svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><path d="M8 2.2c2.6 0 5 1 6.8 2.7l-1.7 1.8A7.2 7.2 0 0 0 8 4.6a7.2 7.2 0 0 0-5.1 2.1L1.2 4.9A9.6 9.6 0 0 1 8 2.2Z" opacity=".45"/><path d="M8 5.8c1.6 0 3.1.6 4.2 1.7L10.5 9.3a3.6 3.6 0 0 0-5 0L3.8 7.5A6 6 0 0 1 8 5.8Z" opacity=".8"/><circle cx="8" cy="9.7" r="1.3"/></svg>'+
+'<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2.3 2.3 0 0 0 0-4Z" fill="#fff" opacity=".45"/></svg></span>';
+document.querySelectorAll('[data-sb]').forEach(function(e){e.innerHTML=SB;});
+
+var IC={
+map:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+feed:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="7.5" rx="2.6"/><rect x="4" y="14" width="16" height="7.5" rx="2.6" opacity=".55"/></svg>',
+cam:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.4-2h5.8l1.4 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.3" r="3.4"/></svg>',
+caps:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2.4"/></svg>',
+prof:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.3c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>'};
+function navHTML(act){
+  function it(k,lbl){return '<div class="bni'+(act===k?' on':'')+'">'+IC[k]+'<span>'+lbl+'</span></div>';}
+  return it('map','Карта')+it('feed','Лента')+'<div class="bcam">'+IC.cam+'</div>'+it('caps','Капсулы')+it('prof','Профиль');
+}
+document.querySelectorAll('[data-nav]').forEach(function(e){e.innerHTML=navHTML(e.getAttribute('data-nav'));});
+
+var MAP='<svg viewBox="0 0 390 848" preserveAspectRatio="xMidYMid slice">'+
+'<rect width="390" height="848" fill="#170b23"/>'+
+'<path d="M-30 720 C 90 650 130 540 95 430 C 60 320 150 220 70 110" stroke="#1c2c50" stroke-width="42" fill="none" opacity=".85"/>'+
+'<ellipse cx="330" cy="700" rx="85" ry="62" fill="#143421" opacity=".7"/>'+
+'<ellipse cx="40" cy="180" rx="55" ry="42" fill="#143421" opacity=".5"/>'+
+'<g fill="#1f0f30"><rect x="150" y="440" width="74" height="52" rx="9"/><rect x="240" y="240" width="60" height="70" rx="9"/><rect x="60" y="500" width="56" height="56" rx="9"/><rect x="250" y="560" width="48" height="40" rx="8"/><rect x="140" y="150" width="52" height="44" rx="8"/></g>'+
+'<g stroke="#2e1b42" stroke-width="13" fill="none"><path d="M-10 225 L400 185"/><path d="M-10 425 L400 385"/><path d="M-10 635 L400 595"/><path d="M125 -10 L165 858"/><path d="M285 -10 L245 858"/></g>'+
+'<g stroke="#251336" stroke-width="6" fill="none"><path d="M-10 315 L400 290"/><path d="M-10 525 L400 495"/><path d="M58 -10 L82 858"/><path d="M345 -10 L330 858"/><path d="M-10 760 L400 720"/></g>'+
+'<g fill="#3a2354"><circle cx="125" cy="222" r="4"/><circle cx="285" cy="392" r="4"/><circle cx="160" cy="600" r="4"/></g></svg>';
+document.querySelectorAll('[data-map]').forEach(function(e){e.innerHTML=MAP;});
+
+var SKY='<svg viewBox="0 0 390 190" preserveAspectRatio="none" style="display:block;width:100%;height:100%"><path d="M0 190 L0 120 L26 120 L26 86 L58 86 L58 128 L84 128 L84 60 L122 60 L122 104 L150 104 L150 78 L186 78 L186 122 L212 122 L212 48 L252 48 L252 100 L282 100 L282 72 L316 72 L316 118 L344 118 L344 92 L390 92 L390 190 Z" fill="rgba(16,4,26,.88)"/><g fill="rgba(255,210,120,.5)"><rect x="92" y="72" width="5" height="5"/><rect x="104" y="84" width="5" height="5"/><rect x="222" y="60" width="5" height="5"/><rect x="234" y="76" width="5" height="5"/><rect x="324" y="84" width="5" height="5"/><rect x="160" y="90" width="5" height="5"/></g></svg>';
+document.querySelectorAll('[data-sky]').forEach(function(e){e.innerHTML=SKY;});
+})();
+</script>
+<section id="money" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Монетизация</span>
+      <h2 class="h2">Деньги приходят <em>извне пула пользователей</em></h2>
+      <p class="lead">Одностороннее движение денег: зрители и бренды платят, авторы зарабатывают, платформа берёт комиссию. Деньги между пользователями по результату не перераспределяются — это принципиально.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="fstep"><div class="fic">👀</div><b>Зритель</b><p>покупает пакет монет — предоплата за цифровую услугу</p></div>
+      <div class="farr">→</div>
+      <div class="fstep"><div class="fic">★</div><b>Весомый голос</b><p>голос монетой = подарок автору за лучший момент</p></div>
+      <div class="farr">→</div>
+      <div class="fstep"><div class="fic">📸</div><b>Автор</b><p>получает доход как самозанятый (НПД), чек — автоматически</p></div>
+      <div class="farr">→</div>
+      <div class="fstep" style="border-color:rgba(255,99,248,.4);background:rgba(255,99,248,.06)"><div class="fic" style="background:rgba(255,99,248,.14);border-color:rgba(255,99,248,.35)">◆</div><b>Платформа</b><p>берёт комиссию с каждой транзакции</p></div>
+    </div>
+    <div class="cards3 cards4" style="margin-top:30px">
+      <div class="card reveal"><span class="num">№1</span><div class="cico">🪙</div><h3>Платные голоса</h3><p>Проверенная модель: голоса ВК, биты Twitch, TikTok Stars. Предоплаченная цифровая услуга — без признаков азартных игр.</p></div>
+      <div class="card reveal d1"><span class="num">№2</span><div class="cico">🏢</div><h3>B2B «Заказ на момент»</h3><p>Бренды, медиа и город платят за верифицированный живой кадр из нужного места. Платформа — гарант подлинности и берёт комиссию.</p></div>
+      <div class="card reveal d2"><span class="num">№3</span><div class="cico">⭐</div><h3>Premium-подписка</h3><p>Расширенные капсулы памяти, «твой год в моментах», фотокнига района, экспорт архива.</p></div>
+      <div class="card reveal d3"><span class="num">№4</span><div class="cico">💝</div><h3>Донаты авторам</h3><p>Прямая поддержка любимых авторов зрителями — комиссия платформы с каждого доната.</p></div>
+    </div>
+    <div class="moneynote reveal">
+      <span class="ic">📈</span>
+      <p><b>Долгосрочный актив — инфраструктура доверия.</b> «Доказательство реального» масштабируется за пределы соцсети: анти-фейк отзывы о местах, верификация кадров для медиа и маркетплейсов, live-репортажи событий как мост к B2B. Юнит-экономика на ранней стадии подаётся как прогноз, не как факт — мы честны и с инвестором тоже.</p>
+    </div>
+  </div>
+</section>
+
+<section id="legal" style="padding-top:30px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Юридическая архитектура</span>
+      <h2 class="h2">Красные линии учтены <em>с первого дня</em></h2>
+      <p class="lead">Самые частые причины смерти соцпродуктов с деньгами в РФ — азартные механики, денежные суррогаты и приватность. «Момент» спроектирован так, чтобы в эти ловушки не попасть.</p>
+    </div>
+    <div class="legal">
+      <div class="lcard reveal"><span class="lk">не лотерея</span><h4>Голос — подарок, не ставка</h4><p>Голосующий ничего не выигрывает: никаких выплат за «угаданное» популярное фото и розыгрышей призов. Признаки азартных игр исключены на уровне модели.</p></div>
+      <div class="lcard reveal d1"><span class="lk">не суррогат</span><h4>Монеты невыводимы</h4><p>Внутреннюю валюту нельзя обналичить, перепродать или передать. Покупка невозвратна по оферте. Это предоплаченная услуга, а не денежный суррогат (ст. 27 ФЗ о ЦБ).</p></div>
+      <div class="lcard reveal d2"><span class="lk">не пирамида</span><h4>Без гарантий дохода</h4><p>Доход автора — от реальных голосов и B2B-заказов, не из взносов новых пользователей. Никаких обещаний заработка.</p></div>
+      <div class="lcard reveal"><span class="lk">152-ФЗ</span><h4>Приватность by design</h4><p>Гео по умолчанию выключено. Призрачный режим, заморозка локации, журнал просмотров. Явное согласие на обработку ПД, серверы в РФ.</p></div>
+      <div class="lcard reveal d1"><span class="lk">дети</span><h4>Защита несовершеннолетних</h4><p>Возрастной гейт с первого дня. Для младших аккаунтов гео недоступно либо видно только взаимно подтверждённым друзьям — никогда публично.</p></div>
+      <div class="lcard reveal d2"><span class="lk">без крипты</span><h4>Никаких токенов</h4><p>Без криптовалют, токенов и вывода цифровых активов (259-ФЗ). Выплаты авторам — через платёжного агрегатора по агентской схеме НПД с автоматическим чеком.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" style="padding-top:30px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker"><i></i>Дорожная карта</span>
+      <h2 class="h2">Три этапа — <em>три инфоповода</em></h2>
+      <p class="lead">Дисциплина фокуса: MVP не растёт сверх ядра. Каждая новая идея отправляется в свой этап, а не «делается сейчас».</p>
+    </div>
+    <div class="rmap">
+      <div class="rstep reveal"><span class="rdot">1</span><small>Запуск · экраны 01–08</small><h4>MVP в одном городе</h4><p>Живая карта района, съёмка реального момента, платные голоса и монеты, капсулы памяти. Тест механики на плотности одного города — Тюмень.</p><div class="rtags"><span>Живая карта</span><span>Камера-антифрод</span><span>Монеты</span><span>Капсулы</span></div></div>
+      <div class="rstep reveal d1"><span class="rdot" style="background:var(--grad2);color:#3a1b00">2</span><small>Социальный слой · экраны 09–10</small><h4>Карта друзей и кураторы</h4><p>Zenly-механика с приватностью по умолчанию и рейтинг кураторов недели. Удержание через социальные связи, рост органики.</p><div class="rtags"><span>Карта друзей</span><span>Призрачный режим</span><span>Глаз-алмаз</span></div></div>
+      <div class="rstep reveal d2"><span class="rdot" style="background:linear-gradient(120deg,#8a4df0,#48b0ff)">3</span><small>Комьюнити · экраны 11–12</small><h4>Тема дня и битва районов</h4><p>Ежедневные темы и соревнование районов. Групповая идентичность как драйвер удержания и шаблон выхода в новые города.</p><div class="rtags"><span>Тема дня</span><span>Битва районов</span><span>Новые города</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="invest">
+  <div class="wrap">
+    <div class="ctabox reveal">
+      <span class="kicker" style="position:relative"><i></i>Инвестиционное предложение</span>
+      <h2>Доверие — следующая большая платформа.<br>Мы строим её первыми.</h2>
+      <p class="lead">12 спроектированных экранов, проверенная модель монетизации, юридически чистая архитектура и план запуска по этапам. Готовы показать продукт и обсудить условия раунда.</p>
+      <div class="hctas">
+        <a class="btn btn-p" href="mailto:haleckiy.aa@gmail.com?subject=Момент%20·%20инвестиции">✉ Связаться с основателем</a>
+        <a class="btn btn-g" href="#screens">Ещё раз к экранам</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fin">
+    <a class="brand" href="#top"><span class="bmark"></span>Момент</a>
+    <p>Только настоящее. Здесь и сейчас. · Дизайн-концепт и презентация продукта · 2026</p>
+    <p>Тюмень → Россия</p>
+  </div>
+</footer>
+
+<script>
+/* ===== landing fx ===== */
+(function(){
+/* scroll progress */
+var prog=document.getElementById('prog');
+addEventListener('scroll',function(){
+  var h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rin');io.unobserve(e.target);}});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.rev3d').forEach(function(el){io.observe(el);});
+
+/* 3D tilt on phones (desktop only) */
+if(matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.phside, .stage .pmain, .sitem').forEach(function(box){
+    var ph=box.querySelector('.phone');if(!ph)return;
+    box.addEventListener('mousemove',function(ev){
+      var r=box.getBoundingClientRect();
+      var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+      ph.style.transform='scale(var(--s,.72)) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)';
+    });
+    box.addEventListener('mouseleave',function(){ph.style.transform='';});
+  });
+}
+
+/* nav shadow on scroll */
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){
+  nav.querySelector('.nin').style.boxShadow=scrollY>30?'0 10px 40px rgba(0,0,0,.45)':'none';
+},{passive:true});
+
+/* hero parallax orbs */
+addEventListener('scroll',function(){
+  var y=scrollY;
+  document.querySelector('.orb1').style.translate='0 '+y*.06+'px';
+  document.querySelector('.orb2').style.translate='0 '+y*-.04+'px';
+},{passive:true});
+})();
+</script>
+</body>
+</html>
